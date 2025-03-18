@@ -1,0 +1,97 @@
+# Reto: Procesamiento de Imágenes con Buddy System
+
+## Contexto
+El procesamiento de imágenes es una tarea que consume grandes cantidades de memoria y procesamiento debido al tamaño y la complejidad de los datos. Un ingeniero de sistemas debe desarrollar soluciones eficientes para el manejo de memoria y optimización de procesos mediante estructuras avanzadas de asignación de memoria.
+
+En este reto, se solicita implementar un programa en C++ que permita realizar operaciones básicas de procesamiento de imágenes (rotación y escalado) y que, además, gestione la memoria mediante el [[Buddy System](https://github.com/evalenciEAFIT/courses/tree/main/SistemasOperativos/LlamadaSistema/Memoria/buddySystem)](https://github.com/evalenciEAFIT/courses/tree/main/SistemasOperativos/LlamadaSistema/Memoria/buddySystem) para comparar su eficiencia con el uso convencional de new/delete.
+
+## Objetivo
+Desarrollar un programa en C++ que permita:
+- Rotar una imagen en su centro en cualquier ángulo seleccionado por el usuario.
+- Escalar una imagen a un tamaño definido por el usuario.
+- Implementar una gestión de memoria mediante Buddy System y comparar su rendimiento frente a la asignación dinámica convencional (new/delete).
+- Evaluar el consumo de memoria y el tiempo de procesamiento en ambos modos.
+- Generar conclusiones sobre la eficiencia de la gestión de memoria y el impacto en el procesamiento de datos.
+
+## Descripción Técnica
+
+### Parte 1: Carga de la Imagen
+- El programa debe permitir la carga de una imagen desde un archivo mediante línea de comandos.
+- La imagen debe ser representada como una matriz tridimensional `pixeles[alto][ancho][canales]` donde:
+  - `alto` = número de filas (altura de la imagen)
+  - `ancho` = número de columnas (anchura de la imagen)
+  - `canales` = número de canales de color (3 para RGB o 4 para RGBA)
+- Mostrar información básica de la imagen cargada (dimensiones, canales).
+
+### Parte 2: Rotación de una Imagen en el Centro
+- Permitir al usuario ingresar el ángulo de rotación.
+- Implementar un algoritmo de rotación utilizando interpolación bilineal para preservar la calidad de la imagen.
+- La rotación debe realizarse sobre el centro de la imagen.
+- Si la imagen rotada genera espacios vacíos, deben rellenarse mediante un valor constante (por ejemplo, color negro o blanco).
+
+### Parte 3: Escalado de una Imagen
+- Permitir al usuario ingresar el factor de escalado (mayor o menor que 1.0).
+- Utilizar interpolación bilineal para redimensionar la imagen.
+- Mantener la proporción de la imagen durante el escalado.
+- Mostrar información sobre el nuevo tamaño de la imagen tras la operación.
+
+### Parte 4: Gestión de Memoria con Buddy System
+- Implementar un sistema de asignación de memoria mediante Buddy System.
+- Si el usuario selecciona el modo Buddy System, la imagen debe ser almacenada en bloques administrados por el Buddy System.
+- Si el usuario selecciona el modo convencional, la imagen debe ser almacenada mediante `new/delete`.
+- Comparar la eficiencia de asignación de memoria en ambos casos.
+
+### Parte 5: Comparación de Rendimiento y Consumo de Memoria
+- Medir el tiempo de procesamiento para las operaciones de rotación y escalado utilizando `std::chrono`.
+- Medir el consumo de memoria utilizando `mallinfo()` o `getrusage()` para determinar el tamaño de la memoria reservada.
+- Mostrar en pantalla una comparación directa entre el rendimiento y el consumo de memoria en los dos modos de asignación.
+
+### Parte 6: Salida de Datos
+El programa debe presentar una salida clara con los siguientes datos:
+- Dimensiones originales y finales de la imagen.
+- Ángulo de rotación aplicado.
+- Tiempo de procesamiento en milisegundos.
+- Consumo de memoria en ambos modos (Buddy System y convencional).
+- Diferencia de rendimiento entre ambos modos.
+
+## Modo de Ejecución
+El programa debe ejecutarse desde la línea de comandos con los siguientes parámetros:
+
+```bash
+./programa_imagen entrada.jpg salida.jpg -angulo 45 -escalar 1.5 -buddy
+```
+
+Parámetros:
+- `entrada.jpg`: archivo de imagen de entrada
+- `salida.jpg`: archivo donde se guarda la imagen procesada
+- `-angulo`: define el ángulo de rotación
+- `-escalar`: define el factor de escalado
+- `-buddy`: activa el modo Buddy System (si se omite, se usará el modo convencional)
+
+## Ejemplo de Salida
+
+```bash
+=== PROCESAMIENTO DE IMAGEN ===
+Archivo de entrada: entrada.jpg
+Archivo de salida: salida.jpg
+Modo de asignación de memoria: Buddy System
+------------------------
+Dimensiones originales: 1920 x 1080
+Dimensiones finales: 2880 x 1620
+Canales: 3 (RGB)
+Ángulo de rotación: 45 grados
+Factor de escalado: 1.5
+------------------------
+[INFO] Imagen rotada correctamente.
+[INFO] Imagen escalada correctamente.
+------------------------
+TIEMPO DE PROCESAMIENTO:
+ - Sin Buddy System: 120 ms
+ - Con Buddy System: 95 ms
+
+MEMORIA UTILIZADA:
+ - Sin Buddy System: 2.1 MB
+ - Con Buddy System: 1.8 MB
+------------------------
+[INFO] Imagen guardada correctamente en salida.jpg
+```
