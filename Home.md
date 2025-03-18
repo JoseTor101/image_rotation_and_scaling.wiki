@@ -95,3 +95,12 @@ MEMORIA UTILIZADA:
 ------------------------
 [INFO] Imagen guardada correctamente en salida.jpg
 ```
+
+# Preguntas de Análisis
+1. ¿Qué diferencia observaste en el tiempo de procesamiento entre los dos modos de asignación de memoria?
+2. ¿Cuál fue el impacto del tamaño de la imagen en el consumo de memoria y el rendimiento?
+3. ¿Por qué el Buddy System es más eficiente o menos eficiente que el uso de new/delete en este caso?
+4. ¿Cómo podrías optimizar el uso de memoria y tiempo de procesamiento en este programa?
+5. ¿Qué implicaciones podría tener esta solución en sistemas con limitaciones de memoria o en dispositivos embebidos?
+6. ¿Cómo afectaría el aumento de canales (por ejemplo, de RGB a RGBA) en el rendimiento y consumo de memoria?
+7. ¿Qué ventajas y desventajas tiene el Buddy System frente a otras técnicas de gestión de memoria en proyectos de procesamiento de imágenes?
