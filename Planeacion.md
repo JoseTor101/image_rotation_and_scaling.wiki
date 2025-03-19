@@ -27,11 +27,16 @@ Para la construcción del backlog utilizamos el artefacto de **story mapping** p
 ![story_mapping](https://github.com/user-attachments/assets/13137b0f-bf03-4593-86b9-33619ad54ee8)
 
 ### Requisitos Funcionales
-- Carga de imágenes desde un archivo.
-- Rotación de una imagen en su centro.
-- Escalado de la imagen manteniendo proporciones.
-- Gestión de memoria mediante **Buddy System**.
-- Comparación de rendimiento entre **Buddy System** y `new/delete`.
+- [HU01] **Estado del arte** - Investigación y documentación sobre procesamiento de imágenes y gestión de memoria. [(Ver Issue)](https://github.com/JoseTor101/image_rotation_and_scaling/issues/1)
+- [HU02] **Cargar imagen** - Permitir la carga de imágenes desde un archivo. [(Ver Issue)](https://github.com/JoseTor101/image_rotation_and_scaling/issues/2)
+- [HU03] **Implementar rotación de imagen** - Aplicar rotación sobre el centro de la imagen utilizando interpolación bilineal. [(Ver Issue)](https://github.com/JoseTor101/image_rotation_and_scaling/issues/3)
+- [HU04] **Escalar imagen** - Redimensionar la imagen manteniendo la proporción. [(Ver Issue)](https://github.com/JoseTor101/image_rotation_and_scaling/issues/4)
+- [HU05] **Modo almacenamiento convencional** - Implementar la asignación de memoria mediante `new/delete`. [(Ver Issue)](https://github.com/JoseTor101/image_rotation_and_scaling/issues/5)
+- [HU06] **Asignar memoria mediante Buddy System** - Implementar una gestión de memoria optimizada. [(Ver Issue)](https://github.com/JoseTor101/image_rotation_and_scaling/issues/6)
+- [HU07] **Reporte del tiempo de procesamiento** - Medir el tiempo de ejecución de la rotación y escalado con `std::chrono`. [(Ver Issue)](https://github.com/JoseTor101/image_rotation_and_scaling/issues/7)
+- [HU08] **Reporte del uso de memoria** - Medir el consumo de memoria con `mallinfo()` o `getrusage()`. [(Ver Issue)](https://github.com/JoseTor101/image_rotation_and_scaling/issues/8)
+- [HU09] **Mostrar datos por consola** - Imprimir detalles sobre cada operación en la terminal. [(Ver Issue)](https://github.com/JoseTor101/image_rotation_and_scaling/issues/9)
+
 
 ### Requisitos No Funcionales
 - Eficiencia en el uso de memoria y procesamiento.
