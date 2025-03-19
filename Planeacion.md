@@ -1,3 +1,5 @@
+## Wiki del Proyecto
+
 ## Equipo
 - Valeria Corrales Hoyos (vcorrales1@eafit.edu.co)
 - Juan Andrés Montoya (jamontoya2@eafit.edu.co)
@@ -10,13 +12,19 @@ Como equipo optamos por la metodología ágil **Scrum**, en el cual:
 - **Scrum Master**: Jose Tordecilla.
 - **Weekly Meetings**: Se realizarán los martes.
 
+## Estructura de Ramas en GitHub
+
+Utilizamos la estrategia de **Git Flow**, la cual define la siguiente estructura de ramas:
+- **`master`**: Contiene la versión estable del proyecto.
+- **`develop`**: Rama de desarrollo donde se integran nuevas funcionalidades.
+- **`feature/*`**: Ramas creadas para el desarrollo de nuevas características antes de fusionarlas en `develop`.
+
 ## Requerimientos
 
 ### Story Mapping
 Para la construcción del backlog utilizamos el artefacto de **story mapping** para identificar los requerimientos más importantes.
 
 ![story_mapping](https://github.com/user-attachments/assets/13137b0f-bf03-4593-86b9-33619ad54ee8)
-
 
 ### Requisitos Funcionales
 - Carga de imágenes desde un archivo.
@@ -29,7 +37,7 @@ Para la construcción del backlog utilizamos el artefacto de **story mapping** p
 - Eficiencia en el uso de memoria y procesamiento.
 - Salida de datos clara y detallada.
 - Implementación modular y bien documentada.
-- Manejo de errores
+- Manejo de errores.
 
 ## Sprints
 
