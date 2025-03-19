@@ -1,3 +1,8 @@
+## Equipo
+- Valeria Corrales Hoyos (vcorrales1@eafit.edu.co)
+- Juan Andrés Montoya (jamontoya2@eafit.edu.co)
+- José Alejandro Tordecilla (jatordeciz@eafit.edu.co)
+
 ## Resumen
 
 Como equipo optamos por la metodología ágil **Scrum**, en el cual:
@@ -9,6 +14,7 @@ Como equipo optamos por la metodología ágil **Scrum**, en el cual:
 
 ### Story Mapping
 Para la construcción del backlog utilizamos el artefacto de **story mapping** para identificar los requerimientos más importantes.
+
 ![story_mapping](https://github.com/user-attachments/assets/13137b0f-bf03-4593-86b9-33619ad54ee8)
 
 
