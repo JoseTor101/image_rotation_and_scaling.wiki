@@ -1,0 +1,44 @@
+## Resumen
+
+Como equipo optamos por la metodología ágil **Scrum**, en el cual:
+- El **Product Owner** es nuestro docente Edison Valencia.
+- **Scrum Master**: Jose Tordecilla.
+- **Weekly Meetings**: Se realizarán los martes.
+
+## Requerimientos
+
+### Story Mapping
+Para la construcción del backlog utilizamos el artefacto de **story mapping** para identificar los requerimientos más importantes.
+![story_mapping](https://github.com/user-attachments/assets/13137b0f-bf03-4593-86b9-33619ad54ee8)
+
+
+### Requisitos Funcionales
+- Carga de imágenes desde un archivo.
+- Rotación de una imagen en su centro.
+- Escalado de la imagen manteniendo proporciones.
+- Gestión de memoria mediante **Buddy System**.
+- Comparación de rendimiento entre **Buddy System** y `new/delete`.
+
+### Requisitos No Funcionales
+- Eficiencia en el uso de memoria y procesamiento.
+- Salida de datos clara y detallada.
+- Implementación modular y bien documentada.
+- Manejo de errores
+
+## Sprints
+
+El proyecto se desarrollará del **18 de marzo al 11 de abril**, dividiéndose en **tres sprints**:
+
+### Sprint 1: 18 - 25 marzo
+- Estudio del estado del arte.
+- Exploración de herramientas y conceptos clave.
+
+### Sprint 2: 26 marzo - 4 abril
+- Implementación del núcleo del proyecto.
+- Desarrollo del procesamiento de imágenes.
+- Implementación del **Buddy System**.
+
+### Sprint 3: 5 - 11 abril
+- Refinamiento del núcleo.
+- Estandarización de salidas esperadas.
+- Comparación de rendimiento y memoria.
