@@ -1,6 +1,5 @@
 # Sprint 1  
 
-## Avances  
 Durante el Sprint 1 se avanzó en la estructura de datos de las imágenes, así como en la rotación de la imagen.  
 
 # 👐 Rotación de una Imagen usando Álgebra Matricial  
@@ -43,3 +42,8 @@ Cada píxel de la imagen se puede transformar aplicando la multiplicación:
 
 Además, se realizó una pequeña demostración interactiva en Desmos:  
 🔗 [Rotación Rectángulo](https://www.desmos.com/calculator/1esklf7ftr)
+
+
+# 📖 Referencias
+
+- https://math.stackexchange.com/questions/270194/how-to-find-the-vertices-angle-after-rotation
