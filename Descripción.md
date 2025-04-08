@@ -97,14 +97,26 @@ MEMORIA UTILIZADA:
 ```
 
 # Preguntas de Análisis
-1. ¿Qué diferencia observaste en el tiempo de procesamiento entre los dos modos de asignación de memoria?\
-No hay una diferencia de tiempo importante. Entre ángulos grandes y pequeños, es prácticamente una relación 1:1. Entre escalas grandes y pequeñas también. Luego de hacer varias pruebas llegamos a la conclusión de que, en cuanto a tiempo, en el mejor de los casos, hacer uso del Buddy System es 20% más rápido, y entre 2-5% más lento en el peor.
-2. ¿Cuál fue el impacto del tamaño de la imagen en el consumo de memoria y el rendimiento?\
-Una imagen más pequeña redujo mucho el uso de memora en STB, y en algunos casos de Buddy System, la redujo casi un 100%. Teóricamente puede ser porque la imagen pudo ser procesada usando sólo una partición de Buddy System. Y ni hablar del tiempo de procesamiento. Pasar de una imagen de 700x700 a 200x200 volvió el tiempo de procesamiento casi instantaneo. Con una diferencia entre STB y Buddy System, en terminos generales, muy pequeña. Lo único seguro es que el Buddy System tiene la probabilidad de mejorar el rendimiento. En una instancia el Buddy System llegó a procesar la imagen 40% más rápido que STB.
-3. ¿Por qué el Buddy System es más eficiente o menos eficiente que el uso de new/delete en este caso?\
-Principalmente, porque la memoria que se pierde es mucho más predecible y controlable con el Buddy System que con el new/delete. Al obligar al programa a usar potencias de 2 en memoria, se sabe exactamente cuánto está sobrando. Y encima de eso, el Buddy System tiene la capacidad de combinar espacios de memoria vacíos, cosa que el new/delete no puede hacer. Desperdiciando mucha más memoria.
-4. ¿Cómo podrías optimizar el uso de memoria y tiempo de procesamiento en este programa?\
-En lugar de desocupar un espacio de memoria y recombinarlo inmediatamente, podría tenerse en cuenta para la siguiente petición de memoria. Podrían hacerse uso de hilos para procesar varias partes de la imagen al mismo tiempo y juntarlas al final en lugar de una después de la otra. Se pueden procesar imagenes grandes como pequeñas imagenes individuales, mejorando así la variedad de imagenes que puede recibir.
-5. ¿Qué implicaciones podría tener esta solución en sistemas con limitaciones de memoria o en dispositivos embebidos?
-6. ¿Cómo afectaría el aumento de canales (por ejemplo, de RGB a RGBA) en el rendimiento y consumo de memoria?
-7. ¿Qué ventajas y desventajas tiene el Buddy System frente a otras técnicas de gestión de memoria en proyectos de procesamiento de imágenes?
+1. **¿Qué diferencia observaste en el tiempo de procesamiento entre los dos modos de asignación de memoria?**
+> No hay una diferencia de tiempo importante. Entre ángulos grandes y pequeños, es prácticamente una relación 1:1. Entre escalas grandes y pequeñas también. Luego de hacer varias pruebas llegamos a la conclusión de que, en cuanto a tiempo, en el mejor de los casos, hacer uso del Buddy System es 20% más rápido, y entre 2-5% más lento en el peor.
+
+**2. ¿Cuál fue el impacto del tamaño de la imagen en el consumo de memoria y el rendimiento?**
+
+> Una imagen más pequeña redujo mucho el uso de memora en STB, y en algunos casos de Buddy System, la redujo casi un 100%. Teóricamente puede ser porque la imagen pudo ser procesada usando sólo una partición de Buddy System. Y ni hablar del tiempo de procesamiento. Pasar de una imagen de 700x700 a 200x200 volvió el tiempo de procesamiento casi instantaneo. Con una diferencia entre STB y Buddy System, en terminos generales, muy pequeña. Lo único seguro es que el Buddy System tiene la probabilidad de mejorar el rendimiento. En una instancia el Buddy System llegó a procesar la imagen 40% más rápido que STB.
+
+**3. ¿Por qué el Buddy System es más eficiente o menos eficiente que el uso de new/delete en este caso?**
+
+> Principalmente, porque la memoria que se pierde es mucho más predecible y controlable con el Buddy System que con el new/delete. Al obligar al programa a usar potencias de 2 en memoria, se sabe exactamente cuánto está sobrando. Y encima de eso, el Buddy System tiene la capacidad de combinar espacios de memoria vacíos, cosa que el new/delete no puede hacer. Desperdiciando mucha más memoria.
+
+**4. ¿Cómo podrías optimizar el uso de memoria y tiempo de procesamiento en este programa?**
+
+>En lugar de desocupar un espacio de memoria y recombinarlo inmediatamente, podría tenerse en cuenta para la siguiente petición de memoria. Podrían hacerse uso de hilos para procesar varias partes de la imagen al mismo tiempo y juntarlas al final en lugar de una después de la otra. Se pueden procesar imagenes grandes como pequeñas imagenes individuales, mejorando así la variedad de imagenes que puede recibir.
+
+**5. ¿Qué implicaciones podría tener esta solución en sistemas con limitaciones de memoria o en dispositivos embebidos?**
+> Se puede tener un control más riguroso sobre la memoria, al ser dispositivos que tienden a ser pequeños y con hardware limitados, la optimización de energía y capacidad de procesamiento es esencial para que operen correctamente. Un buen método de asignación de memoria puede garantizar un mejor desempeño general.
+
+**6. ¿Cómo afectaría el aumento de canales (por ejemplo, de RGB a RGBA) en el rendimiento y consumo de memoria?**
+> En estos momentos estamos operando solo con tres canales, asignando memoria con la siguiente fórmula: `newWidth * newHeight * img.getChannels() * 4;` al aumentar el número de canales debemos asignar más recursos. Además, a la hora de multiplicar las nuevas matrices de rotación y escalado por los nuevos canales, el tiempo de cálculo crece en proporción.
+
+**7. ¿Qué ventajas y desventajas tiene el Buddy System frente a otras técnicas de gestión de memoria en proyectos de procesamiento de imágenes?**
+> Su ventaja principal es que permite una gestión más ordenada y eficiente de la memoria, ya que al trabajar con bloques de potencias de 2, se reduce el riesgo de fragmentación externa. Además, al poder combinar bloques contiguos, la memoria se reutiliza mejor. En comparación con new/delete, el Buddy System es más predecible y controlado, mientras que new/delete puede provocar más fragmentación. Como desventaja, puede haber fragmentación interna si el bloque asignado es mucho mayor al necesario, cosa que no pasa tan seguido con new/delete, que asigna justo lo pedido.
