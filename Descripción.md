@@ -104,6 +104,7 @@ Una imagen más pequeña redujo mucho el uso de memora en STB, y en algunos caso
 3. ¿Por qué el Buddy System es más eficiente o menos eficiente que el uso de new/delete en este caso?\
 Principalmente, porque la memoria que se pierde es mucho más predecible y controlable con el Buddy System que con el new/delete. Al obligar al programa a usar potencias de 2 en memoria, se sabe exactamente cuánto está sobrando. Y encima de eso, el Buddy System tiene la capacidad de combinar espacios de memoria vacíos, cosa que el new/delete no puede hacer. Desperdiciando mucha más memoria.
 4. ¿Cómo podrías optimizar el uso de memoria y tiempo de procesamiento en este programa?
+En lugar de desocupar un espacio de memoria y recombinarlo inmediatamente, podría tenerse en cuenta para la siguiente petición de memoria. Podrían hacerse uso de hilos para procesar varias partes de la imagen al mismo tiempo y juntarlas al final en lugar de una después de la otra. Se pueden procesar imagenes grandes como pequeñas imagenes individuales, mejorando así la variedad de imagenes que puede recibir.
 5. ¿Qué implicaciones podría tener esta solución en sistemas con limitaciones de memoria o en dispositivos embebidos?
 6. ¿Cómo afectaría el aumento de canales (por ejemplo, de RGB a RGBA) en el rendimiento y consumo de memoria?
 7. ¿Qué ventajas y desventajas tiene el Buddy System frente a otras técnicas de gestión de memoria en proyectos de procesamiento de imágenes?
