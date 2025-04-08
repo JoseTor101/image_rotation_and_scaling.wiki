@@ -97,11 +97,11 @@ MEMORIA UTILIZADA:
 ```
 
 # Preguntas de Análisis
-1. ¿Qué diferencia observaste en el tiempo de procesamiento entre los dos modos de asignación de memoria?
+1. ¿Qué diferencia observaste en el tiempo de procesamiento entre los dos modos de asignación de memoria?\
 No hay una diferencia de tiempo importante. Entre ángulos grandes y pequeños, es prácticamente una relación 1:1. Entre escalas grandes y pequeñas también. Luego de hacer varias pruebas llegamos a la conclusión de que, en cuanto a tiempo, en el mejor de los casos, hacer uso del Buddy System es 20% más rápido, y entre 2-5% más lento en el peor.
-2. ¿Cuál fue el impacto del tamaño de la imagen en el consumo de memoria y el rendimiento?
+2. ¿Cuál fue el impacto del tamaño de la imagen en el consumo de memoria y el rendimiento?\
 Una imagen más pequeña redujo mucho el uso de memora en STB, y en algunos casos de Buddy System, la redujo casi un 100%. Teóricamente puede ser porque la imagen pudo ser procesada usando sólo una partición de Buddy System. Y ni hablar del tiempo de procesamiento. Pasar de una imagen de 700x700 a 200x200 volvió el tiempo de procesamiento casi instantaneo. Con una diferencia entre STB y Buddy System, en terminos generales, muy pequeña. Lo único seguro es que el Buddy System tiene la probabilidad de mejorar el rendimiento. En una instancia el Buddy System llegó a procesar la imagen 40% más rápido que STB.
-3. ¿Por qué el Buddy System es más eficiente o menos eficiente que el uso de new/delete en este caso?
+3. ¿Por qué el Buddy System es más eficiente o menos eficiente que el uso de new/delete en este caso?\
 Principalmente, porque la memoria que se pierde es mucho más predecible y controlable con el Buddy System que con el new/delete. Al obligar al programa a usar potencias de 2 en memoria, se sabe exactamente cuánto está sobrando. Y encima de eso, el Buddy System tiene la capacidad de combinar espacios de memoria vacíos, cosa que el new/delete no puede hacer. Desperdiciando mucha más memoria.
 4. ¿Cómo podrías optimizar el uso de memoria y tiempo de procesamiento en este programa?
 5. ¿Qué implicaciones podría tener esta solución en sistemas con limitaciones de memoria o en dispositivos embebidos?
